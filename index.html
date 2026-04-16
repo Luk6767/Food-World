@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Entdecke die besten Streetfood-Gerichte und Rezepte der Welt.">
+    <title>Taste the World | Streetfood & Cuisine</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* Basis-Reset & CSS-Variablen (für Light/Dark Mode) */
+        :root {
+            --primary: #ff4757;
+            --primary-hover: #ff6b81;
+            --secondary: #ffa502;
+            --bg-color: #f1f2f6;
+            --surface-color: #ffffff;
+            --text-color: #1e272e;
+            --text-muted: #57606f;
+            --nav-bg: rgba(255, 255, 255, 0.85);
+            --border-color: rgba(0, 0, 0, 0.1);
+            --gradient: linear-gradient(135deg, #ff4757, #ffa502);
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        /* Darkmode Variablen */
+        [data-theme="dark"] {
+            --bg-color: #121418;
+            --surface-color: #1e272e;
+            --text-color: #f1f2f6;
+            --text-muted: #a4b0be;
+            --nav-bg: rgba(18, 20, 24, 0.85);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        /* Hilfsklassen für Barrierefreiheit */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
+
+        /* --- NAVIGATION --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        nav {
+            background: var(--nav-bg);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        nav .logo {
+            color: var(--text-color);
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+        }
+
+        nav .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links li a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links li a:hover {
+            color: var(--primary);
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        select.lang-switch {
+            background: transparent;
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            padding: 0.3rem;
+            border-radius: 5px;
+            font-family: inherit;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .theme-toggle {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            padding: 0.3rem 0.6rem;
+            font-size: 0.9rem;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--text-color);
+            transition: all 0.3s;
+        }
+
+        .theme-toggle:hover {
+            background: var(--surface-color);
+            border-color: var(--primary);
+        }
+
+        /* Hamburger Menu */
+        .hamburger {
+            display: none;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--text-color);
+            transition: all 0.3s;
+        }
+
+        /* --- HERO SECTION --- */
+        #home {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1920') center/cover fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        #home h1 {
+            font-size: clamp(2.5rem, 5vw, 5rem);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        #home h1 span {
+            color: var(--primary);
+        }
+
+        #home p {
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+            font-weight: 300;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            background: var(--gradient);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .btn:hover, .btn:focus {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 71, 87, 0.4);
+            outline: 2px solid white;
+            outline-offset: 2px;
+        }
+
+        /* --- SECTIONS BASIS --- */
+        section {
+            padding: 6rem 5%;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: var(--text-color);
+        }
+
+        .section-title span {
+            color: var(--primary);
+        }
+
+        /* --- EXPLORE SECTION --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--surface-color);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        .card:hover, .card:focus-within {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .img-container {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .card:hover img, .card:focus-within img {
+            transform: scale(1.1);
+        }
+
+        .card-content {
+            padding: 2rem;
+        }
+
+        .card-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-content p {
+            color: var(--text-muted);
+        }
+
+        /* --- HIGHLIGHT SECTION --- */
+        #highlight {
+            background: var(--surface-color);
+            padding: 0;
+            display: flex;
+            align-items: center;
+            min-height: 60vh;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .highlight-container {
+            display: flex;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        .highlight-text {
+            flex: 1;
+            min-width: 300px;
+            padding: 5rem 5%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .highlight-text p {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .highlight-img {
+            flex: 1;
+            min-width: 300px;
+            background: url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=1200') center/cover;
+            min-height: 400px;
+        }
+
+        /* --- FAQ SECTION --- */
+        #faq {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        details {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        summary {
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1.1rem;
+            color: var(--text-color);
+            outline: none;
+        }
+
+        summary:focus {
+            color: var(--primary);
+        }
+
+        details p {
+            margin-top: 1rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #111;
+            color: #aaa;
+            text-align: center;
+            padding: 3rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        footer span {
+            color: var(--primary);
+        }
+
+        /* --- CHATBOT --- */
+        #chat-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1001;
+        }
+
+        #chat-button {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 1rem;
+            font-family: inherit;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(255, 71, 87, 0.5);
+            transition: transform 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #chat-button:hover, #chat-button:focus {
+            transform: scale(1.1);
+            outline: 2px solid var(--text-color);
+            outline-offset: 4px;
+        }
+
+        #chat-window {
+            display: none;
+            width: 350px;
+            height: 450px;
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            overflow: hidden;
+            flex-direction: column;
+            animation: popUp 0.3s ease-out;
+        }
+
+        @keyframes popUp {
+            from { opacity: 0; transform: scale(0.8) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        #chat-header {
+            background: var(--gradient);
+            color: white;
+            padding: 1rem;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #chat-close {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        #chat-messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: var(--bg-color);
+        }
+
+        .message {
+            padding: 10px 15px;
+            border-radius: 15px;
+            max-width: 85%;
+            font-size: 0.9rem;
+        }
+
+        .user-message {
+            background: var(--primary);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 2px;
+        }
+
+        .bot-message {
+            background: var(--surface-color);
+            color: var(--text-color);
+            align-self: flex-start;
+            border-bottom-left-radius: 2px;
+            border: 1px solid var(--border-color);
+        }
+
+        #chat-input-area {
+            display: flex;
+            padding: 10px;
+            background: var(--surface-color);
+            border-top: 1px solid var(--border-color);
+        }
+
+        #chat-input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            background: var(--bg-color);
+            color: var(--text-color);
+            outline: none;
+            font-family: inherit;
+        }
+
+        #chat-input:focus {
+            border-color: var(--primary);
+        }
+
+        #chat-send {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 0 15px;
+            margin-left: 10px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 600;
+        }
+
+        /* --- ANIMATIONEN --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media(max-width: 768px) {
+            .hamburger { display: flex; }
+            
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--surface-color);
+                flex-direction: column;
+                padding: 2rem 0;
+                gap: 1.5rem;
+                clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+                transition: clip-path 0.4s ease-out;
+            }
+
+            .nav-links.active {
+                clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .nav-controls {
+                margin-left: auto;
+                margin-right: 1rem;
+            }
+
+            .highlight-container { flex-direction: column-reverse; }
+            .highlight-img { min-height: 250px; }
+            
+            #chat-window {
+                width: calc(100vw - 40px);
+                right: -10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav aria-label="Hauptnavigation">
+            <a href="#home" class="logo">Food<span>World</span></a>
+            
+            <div class="nav-controls">
+                <select class="lang-switch" id="lang-switch" aria-label="Sprache wählen">
+                    <option value="de">DE</option>
+                    <option value="en">EN</option>
+                </select>
+                <button class="theme-toggle" id="theme-toggle" aria-label="Darkmode umschalten" data-i18n="theme-btn">Dunkel</button>
+                <button class="hamburger" id="hamburger" aria-expanded="false" aria-label="Menü öffnen">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home" data-i18n="nav-home">Home</a></li>
+                <li><a href="#explore" data-i18n="nav-explore">Entdecken</a></li>
+                <li><a href="#highlight" data-i18n="nav-trend">Trend</a></li>
+                <li><a href="#faq" data-i18n="nav-faq">FAQ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" aria-labelledby="hero-title">
+            <h1 id="hero-title" data-i18n="hero-title">Schmecke die <span>Welt</span></h1>
+            <p data-i18n="hero-sub">Begleite uns auf eine kulinarische Reise über alle Kontinente und entdecke die besten Gerichte unseres Planeten.</p>
+            <a href="#explore" class="btn" data-i18n="hero-btn">Reise starten</a>
+        </section>
+
+        <section id="explore" aria-labelledby="explore-title">
+            <h2 id="explore-title" class="section-title reveal" data-i18n="explore-title">Kontinente <span>entdecken</span></h2>
+            <div class="grid">
+                <article class="card reveal" tabindex="0">
+                    <div class="img-container">
+                        <img src="https://images.unsplash.com/photo-1555126634-323283e090fa?q=80&w=800" alt="Verschiedene asiatische Gerichte auf einem Tisch" loading="lazy">
+                    </div>
+                    <div class="card-content">
+                        <h3 data-i18n="card1-title">Asien</h3>
+                        <p data-i18n="card1-text">Von feurigen Thai-Currys bis hin zu meisterhaft gerolltem Sushi in Japan. Eine Explosion der Aromen, Gewürze und Umami.</p>
+                    </div>
+                </article>
+                <article class="card reveal" tabindex="0">
+                    <div class="img-container">
+                        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=800" alt="Eine klassische neapolitanische Pizza mit Basilikum" loading="lazy">
+                    </div>
+                    <div class="card-content">
+                        <h3 data-i18n="card2-title">Europa</h3>
+                        <p data-i18n="card2-text">Italienische Pizza, französische Pâtisserie und deftige deutsche Hausmannskost. Tradition trifft auf absolute Moderne.</p>
+                    </div>
+                </article>
+                <article class="card reveal" tabindex="0">
+                    <div class="img-container">
+                        <img src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?q=80&w=800" alt="Frische Tacos mit Limetten" loading="lazy">
+                    </div>
+                    <div class="card-content">
+                        <h3 data-i18n="card3-title">Lateinamerika</h3>
+                        <p data-i18n="card3-text">Feurige Tacos, knusprige Empanadas und frisches Ceviche. Erlebe die pure Leidenschaft der südamerikanischen Küche.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="highlight" aria-labelledby="highlight-title">
+            <div class="highlight-container">
+                <div class="highlight-text reveal">
+                    <h2 id="highlight-title" class="section-title" style="text-align: left; margin-bottom: 1rem;" data-i18n="highlight-title">Gericht des <span>Monats</span></h2>
+                    <p data-i18n="highlight-text">Unser absoluter Favorit diesen Monat: Authentische mexikanische Streetfood-Tacos mit langsam gegartem Rindfleisch, frischem Koriander und einer feurigen Salsa Verde. Ein Biss und du bist in Mexiko-Stadt!</p>
+                    <a href="#" class="btn" style="align-self: flex-start;" data-i18n="highlight-btn">Rezept ansehen</a>
+                </div>
+                <div class="highlight-img" role="img" aria-label="Appetitliche Tacos in Großaufnahme"></div>
+            </div>
+        </section>
+
+        <section id="faq" aria-labelledby="faq-title">
+            <h2 id="faq-title" class="section-title reveal" data-i18n="faq-title">Häufige <span>Fragen</span></h2>
+            <div class="reveal">
+                <details>
+                    <summary data-i18n="faq1-q">Sind die Rezepte auch für Vegetarier geeignet?</summary>
+                    <p data-i18n="faq1-a">Ja, wir bieten zu jedem fleischhaltigen Rezept auch eine detaillierte vegetarische oder vegane Alternative an, damit jeder auf den vollen Geschmack kommt.</p>
+                </details>
+                <details>
+                    <summary data-i18n="faq2-q">Woher stammen die Rezepte?</summary>
+                    <p data-i18n="faq2-a">Unsere Rezepte werden von Einheimischen und Streetfood-Köchen aus der ganzen Welt zusammengetragen und in unserer Testküche für die Heimanwendung optimiert.</p>
+                </details>
+                <details>
+                    <summary data-i18n="faq3-q">Ist die Nutzung der Website kostenlos?</summary>
+                    <p data-i18n="faq3-a">Absolut! Alle unsere Basis-Rezepte und Entdeckungsreisen sind komplett kostenlos zugänglich.</p>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <aside id="chat-container" aria-label="KI Assistent">
+        <button id="chat-button" aria-expanded="false" aria-controls="chat-window" aria-label="Chatbot öffnen">Chat</button>
+        <div id="chat-window" role="dialog" aria-labelledby="chat-header-title">
+            <div id="chat-header">
+                <span id="chat-header-title">FoodBot AI</span>
+                <button id="chat-close" aria-label="Chat schließen">X</button>
+            </div>
+            <div id="chat-messages" aria-live="polite">
+                <div class="message bot-message" id="chat-welcome">Hey! Ich bin dein FoodWorld Assistent. Suchst du nach einem bestimmten Rezept oder hast du Hunger auf ein Abenteuer?</div>
+            </div>
+            <div id="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Frag mich was..." aria-label="Nachricht an den Bot">
+                <button id="chat-send" aria-label="Nachricht senden" data-i18n="chat-send">Senden</button>
+            </div>
+        </div>
+    </aside>
+
+    <footer>
+        <p><span data-i18n="footer-text">&copy; 2026 FoodWorld. Designed with Liebe and clean code.</span></p>
+    </footer>
+
+    <script>
+        // --- SPRACH-ÜBERSETZUNGEN (DICTIONARY) ---
+        const translations = {
+            de: {
+                "theme-btn": "Dunkel",
+                "nav-home": "Home",
+                "nav-explore": "Entdecken",
+                "nav-trend": "Trend",
+                "nav-faq": "FAQ",
+                "hero-title": "Schmecke die <span>Welt</span>",
+                "hero-sub": "Begleite uns auf eine kulinarische Reise über alle Kontinente und entdecke die besten Gerichte unseres Planeten.",
+                "hero-btn": "Reise starten",
+                "explore-title": "Kontinente <span>entdecken</span>",
+                "card1-title": "Asien",
+                "card1-text": "Von feurigen Thai-Currys bis hin zu meisterhaft gerolltem Sushi in Japan. Eine Explosion der Aromen, Gewürze und Umami.",
+                "card2-title": "Europa",
+                "card2-text": "Italienische Pizza, französische Pâtisserie und deftige deutsche Hausmannskost. Tradition trifft auf absolute Moderne.",
+                "card3-title": "Lateinamerika",
+                "card3-text": "Feurige Tacos, knusprige Empanadas und frisches Ceviche. Erlebe die pure Leidenschaft der südamerikanischen Küche.",
+                "highlight-title": "Gericht des <span>Monats</span>",
+                "highlight-text": "Unser absoluter Favorit diesen Monat: Authentische mexikanische Streetfood-Tacos mit langsam gegartem Rindfleisch, frischem Koriander und einer feurigen Salsa Verde. Ein Biss und du bist in Mexiko-Stadt!",
+                "highlight-btn": "Rezept ansehen",
+                "faq-title": "Häufige <span>Fragen</span>",
+                "faq1-q": "Sind die Rezepte auch für Vegetarier geeignet?",
+                "faq1-a": "Ja, wir bieten zu jedem fleischhaltigen Rezept auch eine detaillierte vegetarische oder vegane Alternative an, damit jeder auf den vollen Geschmack kommt.",
+                "faq2-q": "Woher stammen die Rezepte?",
+                "faq2-a": "Unsere Rezepte werden von Einheimischen und Streetfood-Köchen aus der ganzen Welt zusammengetragen und in unserer Testküche für die Heimanwendung optimiert.",
+                "faq3-q": "Ist die Nutzung der Website kostenlos?",
+                "faq3-a": "Absolut! Alle unsere Basis-Rezepte und Entdeckungsreisen sind komplett kostenlos zugänglich.",
+                "chat-send": "Senden",
+                "chat-placeholder": "Frag mich was...",
+                "chat-welcome": "Hey! Ich bin dein FoodWorld Assistent. Suchst du nach einem bestimmten Rezept oder hast du Hunger auf ein Abenteuer?",
+                "footer-text": "&copy; 2026 FoodWorld. Designed with Liebe and clean code."
+            },
+            en: {
+                "theme-btn": "Dark",
+                "nav-home": "Home",
+                "nav-explore": "Explore",
+                "nav-trend": "Trending",
+                "nav-faq": "FAQ",
+                "hero-title": "Taste the <span>World</span>",
+                "hero-sub": "Join us on a culinary journey across all continents and discover the best dishes on our planet.",
+                "hero-btn": "Start Journey",
+                "explore-title": "Explore <span>Continents</span>",
+                "card1-title": "Asia",
+                "card1-text": "From fiery Thai curries to masterfully rolled sushi in Japan. An explosion of flavors, spices, and umami.",
+                "card2-title": "Europe",
+                "card2-text": "Italian pizza, French patisserie, and hearty German home cooking. Tradition meets absolute modernity.",
+                "card3-title": "Latin America",
+                "card3-text": "Fiery tacos, crispy empanadas, and fresh ceviche. Experience the pure passion of South American cuisine.",
+                "highlight-title": "Dish of the <span>Month</span>",
+                "highlight-text": "Our absolute favorite this month: Authentic Mexican street food tacos with slow-cooked beef, fresh cilantro, and a fiery salsa verde. One bite and you're in Mexico City!",
+                "highlight-btn": "View Recipe",
+                "faq-title": "Frequently Asked <span>Questions</span>",
+                "faq1-q": "Are the recipes suitable for vegetarians?",
+                "faq1-a": "Yes, for every meat-based recipe we also offer a detailed vegetarian or vegan alternative, so everyone gets to enjoy the full flavor.",
+                "faq2-q": "Where do the recipes come from?",
+                "faq2-a": "Our recipes are gathered from locals and street food chefs from around the world and optimized in our test kitchen for home cooking.",
+                "faq3-q": "Is the website free to use?",
+                "faq3-a": "Absolutely! All our basic recipes and discovery tours are completely free to access.",
+                "chat-send": "Send",
+                "chat-placeholder": "Ask me anything...",
+                "chat-welcome": "Hey! I am your FoodWorld Assistant. Are you looking for a specific recipe or are you hungry for an adventure?",
+                "footer-text": "&copy; 2026 FoodWorld. Designed with Love and clean code."
+            }
+        };
+
+        let currentLang = 'de';
+        const langSwitch = document.getElementById('lang-switch');
+        const chatInput = document.getElementById('chat-input');
+        const chatWelcome = document.getElementById('chat-welcome');
+
+        langSwitch.addEventListener('change', (e) => {
+            currentLang = e.target.value;
+            document.documentElement.lang = currentLang; // Ändert das lang-Attribut im HTML Tag
+            
+            // Alle Elemente mit data-i18n Attribut suchen und Text ersetzen
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    element.innerHTML = translations[currentLang][key];
+                }
+            });
+
+            // Platzhalter vom Chat-Eingabefeld separat anpassen
+            chatInput.placeholder = translations[currentLang]["chat-placeholder"];
+            chatWelcome.innerHTML = translations[currentLang]["chat-welcome"];
+            
+            // Darkmode Button Text richtig setzen, falls Modus gerade umgeschaltet ist
+            updateThemeButtonText();
+        });
+
+        // --- MOBILE NAVIGATION ---
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('nav-links');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const isExpanded = hamburger.getAttribute('aria-expanded') === 'true';
+            hamburger.setAttribute('aria-expanded', !isExpanded);
+        });
+
+        // Klick auf Link schließt Mobile Nav
+        document.querySelectorAll('.nav-links li a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                hamburger.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        // --- DARKMODE TOGGLE ---
+        const themeToggle = document.getElementById('theme-toggle');
+        const htmlEl = document.documentElement;
+
+        function updateThemeButtonText() {
+            const currentTheme = htmlEl.getAttribute('data-theme');
+            if (currentTheme === 'dark') {
+                themeToggle.innerHTML = currentLang === 'de' ? 'Hell' : 'Light';
+            } else {
+                themeToggle.innerHTML = currentLang === 'de' ? 'Dunkel' : 'Dark';
+            }
+        }
+
+        // Prüfen, ob der User System-Darkmode bevorzugt
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            htmlEl.setAttribute('data-theme', 'dark');
+            updateThemeButtonText();
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = htmlEl.getAttribute('data-theme');
+            if (currentTheme === 'light') {
+                htmlEl.setAttribute('data-theme', 'dark');
+            } else {
+                htmlEl.setAttribute('data-theme', 'light');
+            }
+            updateThemeButtonText();
+        });
+
+        // --- CHATBOT LOGIK ---
+        const chatButton = document.getElementById('chat-button');
+        const chatWindow = document.getElementById('chat-window');
+        const chatClose = document.getElementById('chat-close');
+        const chatSend = document.getElementById('chat-send');
+        const chatMessages = document.getElementById('chat-messages');
+
+        function toggleChat() {
+            const isHidden = chatWindow.style.display === 'none' || chatWindow.style.display === '';
+            chatWindow.style.display = isHidden ? 'flex' : 'none';
+            chatButton.setAttribute('aria-expanded', isHidden);
+            if(isHidden) chatInput.focus();
+        }
+
+        chatButton.addEventListener('click', toggleChat);
+        chatClose.addEventListener('click', toggleChat);
+
+        function sendMessage() {
+            const userMessage = chatInput.value.trim();
+            if (userMessage) {
+                // User Message
+                const userMsgDiv = document.createElement('div');
+                userMsgDiv.classList.add('message', 'user-message');
+                userMsgDiv.textContent = userMessage;
+                chatMessages.appendChild(userMsgDiv);
+                chatInput.value = '';
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+
+                // Typing Indicator
+                const typingDiv = document.createElement('div');
+                typingDiv.classList.add('message', 'bot-message');
+                typingDiv.innerHTML = '<span class="sr-only">Bot tippt...</span>...';
+                chatMessages.appendChild(typingDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+
+                // Bot Response (Simulated AI) - angepasst auf Zwei Sprachen
+                setTimeout(() => {
+                    chatMessages.removeChild(typingDiv);
+                    
+                    let botResponseText = '';
+                    const lowerMsg = userMessage.toLowerCase();
+
+                    if (currentLang === 'de') {
+                        botResponseText = 'Puh, das steht noch nicht auf meiner Speisekarte! Versuch es mal mit Wörtern wie "Taco", "Sushi", "Europa" oder "Hallo".';
+                        if (lowerMsg.includes('hallo') || lowerMsg.includes('hey')) {
+                            botResponseText = 'Hallo du! Hast du heute Lust auf was Würziges oder eher Süßes?';
+                        } else if (lowerMsg.includes('europa') || lowerMsg.includes('italien')) {
+                            botResponseText = 'Gute Wahl! Wie wäre es heute Abend mit einer original neapolitanischen Pizza?';
+                        } else if (lowerMsg.includes('taco') || lowerMsg.includes('mexiko')) {
+                            botResponseText = 'Tacos sind Leben! Schau dir unbedingt unser "Gericht des Monats" weiter oben an!';
+                        } else if (lowerMsg.includes('sushi') || lowerMsg.includes('asien')) {
+                            botResponseText = 'Sushi ist eine Kunst für sich. Wir haben tolle Tipps, wie du den Reis perfekt hinbekommst.';
+                        }
+                    } else {
+                        // Englische Antworten
+                        botResponseText = 'Phew, that is not on my menu yet! Try words like "Taco", "Sushi", "Europe" or "Hello".';
+                        if (lowerMsg.includes('hello') || lowerMsg.includes('hey') || lowerMsg.includes('hi')) {
+                            botResponseText = 'Hello there! Are you in the mood for something spicy or sweet today?';
+                        } else if (lowerMsg.includes('europe') || lowerMsg.includes('italy')) {
+                            botResponseText = 'Great choice! How about an original Neapolitan pizza tonight?';
+                        } else if (lowerMsg.includes('taco') || lowerMsg.includes('mexico')) {
+                            botResponseText = 'Tacos are life! Make sure to check out our "Dish of the Month" above!';
+                        } else if (lowerMsg.includes('sushi') || lowerMsg.includes('asia')) {
+                            botResponseText = 'Sushi is an art form. We have great tips on how to get the rice just right.';
+                        }
+                    }
+
+                    const botMsgDiv = document.createElement('div');
+                    botMsgDiv.classList.add('message', 'bot-message');
+                    botMsgDiv.textContent = botResponseText;
+                    chatMessages.appendChild(botMsgDiv);
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                }, 1000);
+            }
+        }
+
+        chatSend.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        // --- SCROLL ANIMATION (REVEAL) ---
+        function reveal() {
+            const reveals = document.querySelectorAll(".reveal");
+            for (let i = 0; i < reveals.length; i++) {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveals[i].getBoundingClientRect().top;
+                const elementVisible = 100; 
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        // Initiale Ausführung beim Laden
+        setTimeout(reveal, 100); 
+    </script>
+</body>
+</html>
